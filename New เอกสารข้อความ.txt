@@ -1,0 +1,18 @@
+<script>
+  function calculateResult() {
+    const form = document.forms['quizForm'];
+    let yes = 0, maybe = 0, no = 0;
+    for (let i = 1; i <= 10; i++) {
+      const answer = form['q' + i]?.value;
+      if (answer === "yes") yes++;
+      else if (answer === "maybe") maybe++;
+      else if (answer === "no") no++;
+    }
+    let result = "";
+    if (yes >= 6) result = "❤️ คุณยังรักเขาอยู่";
+    else if (maybe >= 5) result = "🤔 ความรักเริ่มจางลง ต้องคุยกันตรงๆ";
+    else if (no >= 6) result = "💔 เราเลิกกันเถอะ";
+    else result = "⚖️ ความรู้สึกของคุณยังผสมปนเป";
+    document.getElementById("result").innerHTML = result;
+  }
+</script>
